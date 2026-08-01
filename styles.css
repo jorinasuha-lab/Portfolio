@@ -1,0 +1,344 @@
+:root {
+  --bg: #07090e;
+  --panel: #0d1118;
+  --panel-2: #121825;
+  --text: #f7f7f7;
+  --muted: #a1a7b2;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #8dd1ff;
+  --accent-2: #f8c86d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: #020304;
+}
+
+img {
+  max-width: 100%;
+}
+
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 18px 50px;
+}
+
+.topbar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0 24px;
+}
+
+.avatar-panel {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  width: 82px;
+  height: 82px;
+  border: 1px solid var(--line);
+  background: #0d1118;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+.avatar-panel img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-cn {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.brand-en {
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-item {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.top-nav a,
+.dropdown-menu a {
+  color: #d2d8df;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.02);
+  transition: 0.25s ease;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+  padding: 10px;
+  margin-top: 10px;
+  background: rgba(8, 11, 18, 0.95);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+  z-index: 5;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  display: block;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  border-color: rgba(141, 209, 255, 0.9);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.top-nav a:hover,
+.top-nav a:focus-visible {
+  border-color: rgba(141, 209, 255, 0.9);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.feature-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  min-height: 280px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0e1220;
+  display: block;
+  text-decoration: none;
+}
+
+.feature-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: grayscale(0.15) saturate(0.85);
+}
+
+.feature-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #fff;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(6, 9, 14, 0.15), rgba(6, 9, 14, 0.5));
+}
+
+.feature-copy h2,
+.feature-copy span {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-copy h2 {
+  margin: 0 0 12px;
+  max-width: 420px;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: block;
+}
+
+.feature-copy span {
+  display: inline-block;
+  font-size: 0.88rem;
+  color: #f7f7f7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  padding-bottom: 4px;
+}
+
+.gallery {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link:hover,
+.card-link:focus-visible,
+.feature-card:hover,
+.feature-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 18px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.moodboard {
+  position: relative;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  min-height: 360px;
+  background: #0a0d14;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.moodboard img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+  filter: grayscale(0.1) saturate(0.85) brightness(0.88);
+}
+
+.moodboard-copy {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  max-width: 540px;
+  padding: 16px 18px;
+  background: rgba(5, 8, 12, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.moodboard-kicker {
+  margin: 0 0 8px;
+  color: var(--accent-2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.moodboard h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.moodboard p:last-child {
+  margin: 0;
+  color: #d5dce5;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding-inline: 12px;
+  }
+
+  .avatar-panel {
+    position: static;
+    margin-left: auto;
+    margin-right: 0;
+    width: 72px;
+    height: 72px;
+  }
+
+  .feature-copy h2 {
+    font-size: 1.35rem;
+  }
+}

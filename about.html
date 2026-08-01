@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me - 郑舒娴</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        background: #06080f;
+      }
+
+      .about-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 18px 60px;
+      }
+
+      .about-card {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0a0d14;
+        padding: 26px;
+      }
+
+      .about-layout {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .about-visual img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0c1119;
+      }
+
+      @media (max-width: 820px) {
+        .about-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 16px;
+        color: var(--accent);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="about-page">
+      <a class="back-link" href="index.html">← 返回首页</a>
+
+      <section class="about-card">
+        <div class="about-layout">
+          <div class="about-visual">
+            <img src="images/Portfolio Cover.svg" alt="About Me photo 01" />
+          </div>
+          <div class="about-visual">
+            <img src="images/me.png" alt="About Me photo 02" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
